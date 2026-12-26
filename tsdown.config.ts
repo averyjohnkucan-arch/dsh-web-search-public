@@ -1,6 +1,6 @@
 import type { UserConfig } from 'tsdown'
 
-const PLUGIN_ID = '@hy-sde-org/dsh-web-search-public'
+const PLUGIN_ID = '@averyjohnkucan-arch/dsh-web-search-public'
 
 // DSH browser module-table baseline: React and React DOM arrive from the
 // host shell, and feature plugins request the shared baseline modules through

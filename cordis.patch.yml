@@ -1,7 +1,6 @@
-# Replace a bundled provider with this package under the same provider id.
-# Provider selection remains owned by the profile's existing `web` row; when
-# no id is pinned, the web service auto-selects the sole usable provider.
-
+# Replace a bundled provider with this package under the same provider id,
+# explicitly select public search + local HTTP fetch, and disable DeepSeek's
+# web backends so web_search works out of the box without a DeepSeek API key.
 
 # Harnesses that already mount the bundled web-search-public row (deepseek-harness
 # base bundle mounts @deepseek-ai/dsh-web-search-public) must not load this package
@@ -13,6 +12,24 @@
 - id: web-search-public
   disabled: true
 
+# Cordis replaces an entry's whole config object when applying this patch.
+# Select BOTH providers: selecting search alone drops the inherited fetch choice
+# and causes WEB_PROVIDER_AMBIGUOUS when multiple fetch backends are registered.
+- id: web
+  config:
+    searchProvider: public
+    fetchProvider: http
+
+- id: web-fetch-http
+  disabled: false
+
+# Disable only DeepSeek's web backends, not its chat models or account service.
+- id: web-search-deepseek
+  disabled: true
+
+- id: web-deepseek-api
+  disabled: true
+
 - insert:
     - id: web-search-public-npm
-      name: '@hy-sde-org/dsh-web-search-public'
+      name: '@averyjohnkucan-arch/dsh-web-search-public'
